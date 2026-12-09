@@ -257,8 +257,24 @@ def build(parts="full"):
     return path
 
 
+def build_disclaimer():
+    """The Disclaimer is a separate work with its own record and its own prose.
+    Built from _build_disclaimer.py, which is also what its landing page is built
+    from, so the deposited document and the page cannot disagree."""
+    spec = importlib.util.spec_from_file_location("_disclaimer", HERE / "_build_disclaimer.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    name, path = mod.build_pdf(HERE)
+    print(f"  wrote thesis/{name}  ({path.stat().st_size:,} bytes)")
+    return path
+
+
 if __name__ == "__main__":
-    mode = "abstract" if "--abstract" in sys.argv else "full"
-    print(f"Building the {mode} deposit PDF from _build.py ...")
-    build(mode)
-    print("Done. Do not hand-edit it: rebuild from _build.py so it cannot drift.")
+    if "--disclaimer" in sys.argv:
+        print("Building the Disclaimer deposit PDF from _build_disclaimer.py ...")
+        build_disclaimer()
+    else:
+        mode = "abstract" if "--abstract" in sys.argv else "full"
+        print(f"Building the {mode} deposit PDF from _build.py ...")
+        build(mode)
+    print("Done. Do not hand-edit it: rebuild from the generator so it cannot drift.")

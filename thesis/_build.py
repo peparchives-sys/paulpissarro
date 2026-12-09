@@ -11,7 +11,17 @@ file, run `python3 thesis/_build.py` from the repo root, commit the result.
 
 Never hand-edit the generated .html files. They are overwritten.
 """
-import datetime, html, json, pathlib, subprocess, sys, re
+import datetime, html, importlib.util, json, pathlib, subprocess, sys, re
+
+def _load(name, filename):
+    """Import a sibling module by path, so the build works from any directory."""
+    spec = importlib.util.spec_from_file_location(name, pathlib.Path(__file__).parent / filename)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+# The Disclaimer on the Use of Machines: a separate work, built alongside.
+_disclaimer = _load("_disclaimer", "_build_disclaimer.py")
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = ROOT.parent
@@ -631,6 +641,18 @@ def audit(out):
     for rel, doc in out.items():
         if not rel.endswith(".html"):
             continue
+        # The Disclaimer is a different work with its own record and its own DOI,
+        # so it carries its own tags and answers to its own indexable flag. The
+        # rules below are about the PARTS of Orthopraxy, which it is not.
+        if rel.startswith("disclaimer/"):
+            for tag in REQUIRED:
+                if f'<meta name="{tag}" content="' not in doc or f'<meta name="{tag}" content="">' in doc:
+                    fail(f"{tag} missing or empty on thesis/{rel}. Scholar would ignore every tag.")
+            if not _disclaimer.W["indexable"] and 'content="noindex, follow"' not in doc:
+                fail(f"thesis/{rel} lost its noindex before deposit")
+            if _disclaimer.W["indexable"] and not _disclaimer.W["doi_concept"]:
+                fail("the Disclaimer asks to be indexed and has no DOI. Deposit first, then flip it.")
+            continue
         if rel != "index.html" and 'name="citation_' in doc:
             fail(f"Highwire tags on thesis/{rel}. Sub-pages carry none.")
         if esc(R["author"]) not in doc:
@@ -749,6 +771,10 @@ def outputs():
         "record.json": build_record(),
         "propositions/index.html": build_propositions(),
         "ledger/index.html": build_ledger(),
+        # A SEPARATE WORK, not a sub-page. It is built here so that one command,
+        # one --check and one sitemap cover both, but its record, its prose and
+        # its identifiers live in _build_disclaimer.py and are not R's.
+        "disclaimer/index.html": _disclaimer.landing(),
         "ledger/ledger.json": json.dumps(
             {"opened": R["ledger_opened"],
              "witness": [{"of": l, "url": u, "taken": f"{R['ledger_opened']} {t}"}
