@@ -44,7 +44,13 @@ R = {
     # nowhere, which meant the build did not know the work's own permanent identifier.
     "doi_concept": "10.17613/2apwd-an524",
     "doi_mirror": None,         # Zenodo, once the mirror exists
-    "version":    "v0.2",       # the current version of the work. abstract + registry
+    "version":    "v0.3",       # the current version of the work. abstract + registry
+    # SPLIT 9 Dec 2026. "version" used to mean two things at once: what the site shows
+    # and what is deposited at Knowledge Commons. Those were the same until C14, C15 and
+    # C16 were added to the registry, and then they were not. The site is allowed to run
+    # ahead of the deposit; it is not allowed to claim the lead is deposited. Every
+    # string that says "deposited" now branches on the field below, not on "version".
+    "version_deposited": "v0.2",
     "version_abstract": "v0.1", # frozen: the two-page abstract's own version
     "licence":    "CC BY 4.0 International",   # texts only. never the paintings, never the covenant
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -342,9 +348,23 @@ PROPS = [
  ("C11","Attention is allocated by prediction error, and material processed as self-relevant recruits the self-referential network. A work that breaks an expected pattern is therefore both more noticeable and more likely to be processed as being about its reader.","derived from B10, B12","work"),
  ("C12","The function of a legitimating ceremony is not to produce a capacity but to relocate the attribution of that capacity from the claimant to the institution. Where the ceremony is performed, the response is referred to a state the subject underwent or a warrant the institution issued; where it is absent, the same response is the claimant's own. This accounts for the position of an unaffiliated author whose work is cited, used and counted and who nonetheless holds no doctorate: the capacity is demonstrated and the attribution has nowhere to go. Stated as this work's synthesis: no source named below makes this inference. The compliance account at B19 explains the same evidence more economically and is answered in the text, not here.","derived from B6, B14, B18; contested by B19","work"),
  ("C13","A name that is constitutive of a practice is nonetheless constituted by the instances that bear it. Where the content of such a name has demonstrably been composed after the fact, an instance that satisfies the name's stated criterion participates in constituting it. The name is therefore not a gate held by an institution but an account that instances pay into. Note that B19 is a premise here and an objection at C1: that the designation is constitutive is granted, and what follows is that its content is contingent rather than that it is unassailable.","derived from A7, A12, B16, B19","work"),
+ ("C14","A mode of reception that transmits a work's argument without producing a citation registers nothing under the discipline's accounting, however widely it transmits. Where such a mode becomes a principal route by which a work is encountered, the reception of a contribution and the registration of that contribution come apart, and an instrument that counts citations ceases to measure what it was adopted to measure. Added December 2026: argued in the Disclaimer on the Use of Machines, where the dated observations it rests on are recorded.","generalised from C4; qualifies D1 rather than supporting it","work"),
+ ("C15","Disclosure of method is structural rather than ethical. An argument that an institution certifies something other than what it claims cannot conceal its own production without refuting itself. Where concealment is the mechanism under examination, disclosure of method is a requirement of the argument rather than an addition to it. Added December 2026: demonstrated across the four pillars in the Disclaimer on the Use of Machines.","derived from C9","work"),
+ ("C16","Where the same technology both makes a work and carries it to its readers, standing is established by a system that never asks what credential the author holds. The gate described at C5 and C6 is bypassed rather than satisfied. Added December 2026: demonstrated across the four pillars in the Disclaimer on the Use of Machines.","derived from C5, C6","work"),
  ("D","The claim","One proposition, derived from the nine distinctions that serve it and the records those draw on, and nothing else. Corrected 16 Nov 2026: this said seven, while Band C and D1's own derivation line both say nine, which is C1 to C7 plus C12 and C13."),
  ("D1","Scholarship registers contribution by citation; a dissertation is examined before it has been cited; the doctorate therefore certifies a prediction rather than a contribution.","the thesis, derived from C1 to C7, C12 and C13","work"),
 ]
+
+def version_status():
+    """What the Version line says. The site may run ahead of the deposit; it must never
+    say the lead is deposited. Added 9 Dec 2026 with R["version_deposited"]."""
+    if not R["deposited"]:
+        return f'{R["version"]} &middot; pre-deposit, not indexed'
+    if R["version"] == R["version_deposited"]:
+        return f'{R["version"]} &middot; deposited {R["deposited_current"]}'
+    return (f'{R["version"]} &middot; in preparation &middot; '
+            f'{R["version_deposited"]} deposited {R["deposited_current"]}')
+
 
 # What each distinction supports. A distinction that serves nothing is a defect:
 # the registry exists so a reader can trace every claim to the one it bears on.
@@ -354,6 +374,9 @@ SERVES = {
  "C9": "the method, and the register the work is written in",
  "C10": "Pillar IV", "C11": "Pillar IV",
  "C12": "D1", "C13": "D1",
+ "C14": "D1, which it qualifies rather than supports",
+ "C15": "the method, and the Disclaimer that states it",
+ "C16": "the access argument at C5 and C6, and the wager the ledger tests",
 }
 
 # ------------------------------------------------------------- PAGE BUILDERS
@@ -368,7 +391,7 @@ def build_landing():
   <li><span class="k">ORCID</span><span class="v">{orcid_html()}</span></li>
   <li><span class="k">Publisher</span><span class="v">{R["publisher"]}</span></li>
   <li><span class="k">Year</span><span class="v">{R["year"]}</span></li>
-  <li><span class="k">Version</span><span class="v">{R["version"]}{f' &middot; deposited {R["deposited_current"]}' if R["deposited"] else " &middot; pre-deposit, not indexed"}</span></li>
+  <li><span class="k">Version</span><span class="v">{version_status()}</span></li>
   <li><span class="k">Canonical DOI</span><span class="v">{pending(R["doi_concept"],"not yet minted")}</span></li>
   <li><span class="k">This version</span><span class="v">{pending(R["doi"],"not yet minted")}</span></li>
   <li><span class="k">Mirror DOI</span><span class="v">{pending(R["doi_mirror"],"not yet minted")}</span></li>
@@ -420,9 +443,12 @@ def build_propositions():
 </div>
 '''
     return page("propositions", "Propositions",
-        f'Labels are permanent and already citable by label. These propositions are '
-        f'deposited as part of version {R["version"][1:]} on {R["deposited_current"]}: they are what that version '
-        f'added to the deposited record, alongside the abstract that version 1 held alone.',
+        (f'Labels are permanent and already citable by label. These propositions are '
+         f'deposited as part of version {R["version_deposited"][1:]} on {R["deposited_current"]}: they are what '
+         f'that version added to the deposited record, alongside the abstract that version 1 held alone.'
+         + ('' if R["version"] == R["version_deposited"] else
+            f' Version {R["version"][1:]} is in preparation and adds C14, C15 and C16, which are shown here '
+            f'and are not yet in the deposited document.')),
         body, "The load-bearing claims of the work, labelled permanently, each saying whether to cite the source or to cite this work.")
 
 def build_ledger():
@@ -681,7 +707,7 @@ def build_record():
             "doi_concept_note": "Stands for the work across every version and always "
                                 "resolves to the newest one. Cite this one.",
             "doi_version": R["doi"],
-            "doi_version_note": f'Specific to {R["version"]}. Superseded when a later version publishes.',
+            "doi_version_note": f'Specific to {R["version_deposited"]}. Superseded when a later version publishes.',
             "doi_abstract": R["doi_abstract"],
             "doi_abstract_note": f'Specific to {R["version_abstract"]}, the two-page abstract deposited {R["deposited"]}.',
             "doi_mirror": R["doi_mirror"],
@@ -693,9 +719,12 @@ def build_record():
             # "in_preparation" were renamed to "current" and "first", which broke the
             # Church of Conceptual Art publications page the same day. Both are restored
             # below and will stay, even once nothing is in preparation.
-            "deposited": R["version"],
-            "in_preparation": None,
+            "deposited": R["version_deposited"],
+            "in_preparation": None if R["version"] == R["version_deposited"] else R["version"],
             "current": R["version"],
+            # Pairs with "deposited" above, not with "current": it is the date the newest
+            # DEPOSITED version was deposited. While something is in preparation, "current"
+            # runs ahead of it and this date does not move.
             "current_deposited": R["deposited_current"],
             "first": R["version_abstract"],
             "first_deposited": R["deposited"],
