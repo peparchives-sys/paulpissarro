@@ -43,7 +43,7 @@ R = {
     # showing. Those were the same thing until v0.2 published and then they were not.
     # The same applies to "version" below. Anything frozen to the abstract now carries
     # an _abstract suffix; anything that moves with the work does not.
-    "doi":          "10.17613/wd1f3-gv657",
+    "doi":          "10.17613/qebr2-hmr93",
     # v0.1's version DOI. Frozen: it identifies the deposited two-page abstract and
     # that document does not change. Used only by the abstract PDF.
     "doi_abstract": "10.17613/433nb-8gb18",
@@ -60,7 +60,7 @@ R = {
     # C16 were added to the registry, and then they were not. The site is allowed to run
     # ahead of the deposit; it is not allowed to claim the lead is deposited. Every
     # string that says "deposited" now branches on the field below, not on "version".
-    "version_deposited": "v0.2",
+    "version_deposited": "v0.3",
     "version_abstract": "v0.1", # frozen: the two-page abstract's own version
     "licence":    "CC BY 4.0 International",   # texts only. never the paintings, never the covenant
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -72,7 +72,7 @@ R = {
     # v0.2 of this same work adds, so it shares this landing page and this concept DOI
     # rather than needing one of its own. Repoint this at the v0.2 PDF when v0.2
     # deposits. The technical appendix IS a separate work and does need its own page.
-    "pdf":        "https://paulpissarro.com/thesis/pissarro-2026-orthopraxy-v0.2.pdf",
+    "pdf":        "https://paulpissarro.com/thesis/pissarro-2026-orthopraxy-v0.3.pdf",
     "indexable":  True,          # deposited and published 27 Oct 2026
     # The deposit date, or None before the first deposit. Added 2 Nov 2026 because the
     # status line, the citing note, the propositions standfirst and the ledger were all
@@ -83,7 +83,7 @@ R = {
     # When the CURRENT version was deposited. "deposited" above stays at the first
     # deposit, because that is the date the ledger's ordering argument turns on: the
     # ledger was opened empty on 23 Oct, before anything was published.
-    "deposited_current": "2026-11-19",
+    "deposited_current": "2026-12-11",
     "institution": None,         # citation_dissertation_institution. Scholar asks for it
                                  # on dissertations. Whether CoCA goes here is Paul's call.
     "ledger_opened": "2026-10-23",  # set once, permanent. ISO date.
