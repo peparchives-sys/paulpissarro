@@ -28,8 +28,8 @@ W = {
     # Minted by Knowledge Commons at deposit. Both stay None until then, and the
     # page says so rather than showing a blank. Fill them from the deposit, not
     # from memory, and rebuild.
-    "doi_concept": None,
-    "doi":         None,
+    "doi_concept": "10.17613/xw8e6-t9c81",
+    "doi":         "10.17613/sm9er-kzy08",
     # The work this supplements. Concept DOI, never a version DOI: a version DOI
     # would pin the link to v0.2 and leave it pointing at a superseded document.
     "parent_doi":  "10.17613/2apwd-an524",
@@ -42,8 +42,8 @@ W = {
     # False until it is deposited and has a DOI. A page that asks to be indexed
     # before it has an identifier is asking a crawler to record a work with no
     # address. Flip it in the same edit that fills the DOIs.
-    "indexable":  False,
-    "deposited":  None,
+    "indexable":  True,
+    "deposited":  "2026-12-11",
 }
 
 ABSTRACT = (

@@ -146,7 +146,11 @@ def page(slug, heading, standfirst, body, desc, is_root=False):
     cur = ' aria-current="page"'
     nav = "".join(
         f'<a href="/thesis/{p}"{cur if p == (slug + "/" if slug else "") else ""}>{n}</a>'
-        for p, n in [("", "Abstract"), ("propositions/", "Propositions"), ("ledger/", "Ledger")])
+        # The Disclaimer is a separate work, so it sits in the nav only once it is
+        # deposited and has an address of its own. Before that there is nothing to
+        # send a reader to.
+        for p, n in ([("", "Abstract"), ("propositions/", "Propositions"), ("ledger/", "Ledger")]
+                     + ([("disclaimer/", "Disclaimer")] if _disclaimer.W["deposited"] else [])))
     return f'''<!doctype html>
 <html lang="en">
 <head>
