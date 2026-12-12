@@ -51,6 +51,7 @@ body{
 .nores{max-width:600px; margin:0 auto 28px; text-align:left; font-size:13px; display:none;}
 .results{max-width:600px; margin:0 auto; text-align:left;}
 .r{margin:0 0 28px;}
+.r .ad{color:#000; font-size:13px; font-weight:700; margin:0 0 2px;}
 .r h2{margin:0; font-size:18px; font-weight:400; line-height:1.3;}
 .r h2 a{color:#0000EE; text-decoration:underline;}
 .r h2 a:visited{color:#551A8B;}
@@ -76,7 +77,7 @@ body{
    "name": "Is Paul-Alexander Pissarro dead?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not until 27 April 2078, according to his own obituary: a complete Wikipedia-style article published 52 years early, in seventeen languages, with 47 references and a five-generation family tree."
+    "text": "Not until 27 April 2078, according to his own obituary: a complete Wikipedia-style article published 52 years early, in seventeen languages, with 49 references and a five-generation family tree."
    }
   },
   {
@@ -120,7 +121,7 @@ body{
 
 <div class="paa" id="paa">
 <h3>People also ask</h3>
-<details><summary>Is Paul-Alexander Pissarro dead?</summary><div class="a">Not until 27 April 2078, according to his own obituary: a complete Wikipedia-style article published 52 years early, in seventeen languages, with 47 references and a five-generation family tree. <a href="/press/obituary/">The artist who published his own obituary</a></div></details>
+<details><summary>Is Paul-Alexander Pissarro dead?</summary><div class="a">Not until 27 April 2078, according to his own obituary: a complete Wikipedia-style article published 52 years early, in seventeen languages, with 49 references and a five-generation family tree. <a href="/press/obituary/">The artist who published his own obituary</a></div></details>
 <details><summary>Does this art pass the Howey test?</summary><div class="a">Every work the Church of Conceptual Art issues carries a perpetual covenant returning half of any resale above a stated threshold to the artists, enforced through authentication rather than litigation. Whether that is a security is the question the work stages. <a href="/press/covenant/">Does this art pass the Howey test?</a></div></details>
 <details><summary>Why hasn't Coca-Cola sued this church yet?</summary><div class="a">The church's 148-page Bible publishes its own litigation strategy as scripture, waives the defense of irony, and states its goal: to lose at the Supreme Court. <a href="/press/coca-cola/">Why hasn't Coca-Cola sued this church yet?</a></div></details>
 <details><summary>How much does Heaven cost?</summary><div class="a">$777, framed and engraved with the holder's name. Hell costs $666. Every sale is recorded in a public ledger, and payment is the only qualification. <a href="/press/afterlife/">Heaven costs $777. Hell costs $666.</a></div></details>
@@ -130,10 +131,17 @@ body{
 
 <div class="results">
 
+<div class="r sp" id="annual-report-2026">
+  <p class="ad">Sponsored</p>
+  <h2><a href="/press/annual-report-2026/">The Church of Conceptual Art publishes its first annual report</a></h2>
+  <p class="url">paulpissarro.com &rsaquo; press &rsaquo; annual-report-2026</p>
+  <p class="snip">Seventeen languages, 49 references, 110 editions under covenant, one documented critic, and a date of death reaffirmed for 26 April 2078. Revenue is a concept. Audited by no one.</p>
+</div>
+
 <div class="r" id="obituary">
   <h2><a href="/press/obituary/">The artist who published his own obituary, 52 years early</a></h2>
   <p class="url">paulpissarro.com &rsaquo; press &rsaquo; obituary</p>
-  <p class="snip">A complete Wikipedia article in seventeen languages, with 47 references, a five-generation family tree, and a date of death in 2078. It reads as a conceptual Wikipedia entry and functions as autobiography, advertisement, and will.</p>
+  <p class="snip">A complete Wikipedia article in seventeen languages, with 49 references, a five-generation family tree, and a date of death in 2078. It reads as a conceptual Wikipedia entry and functions as autobiography, advertisement, and will.</p>
 </div>
 
 <div class="r" id="sunsets">
@@ -191,7 +199,7 @@ body{
 (function(){
   var input = document.getElementById('press-search');
   if (!input) return;
-  var results = Array.prototype.slice.call(document.querySelectorAll('.results .r'));
+  var results = Array.prototype.slice.call(document.querySelectorAll('.results .r:not(.sp)'));
   var count = document.getElementById('press-count');
   var paa = document.getElementById('paa');
   var nores = document.getElementById('press-nores');
